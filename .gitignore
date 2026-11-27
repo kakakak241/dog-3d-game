@@ -1,0 +1,6 @@
+.godot/
+.venv/
+__pycache__/
+tracker/face_landmarker.task
+build/
+.DS_Store

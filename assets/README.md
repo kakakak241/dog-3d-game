@@ -1,0 +1,1 @@
+Place the original user-supplied dachshund.glb in this directory. The game loads it dynamically, with a procedural fallback if absent. The binary asset is not included in the source commit.
