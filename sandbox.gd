@@ -8,7 +8,7 @@ var head: Node3D
 var jaw: Node3D
 var tongue: MeshInstance3D
 var legs: Array[Node3D] = []
-var modifier: SkeletonModifier3D
+var modifier: HeadModifier
 var animator: AnimationPlayer
 var chase: Camera3D
 var portrait: Camera3D
@@ -131,6 +131,10 @@ func load_dog() -> bool:
 		scene.queue_free()
 		return false
 	animator = find_type(scene,"AnimationPlayer") as AnimationPlayer
+	if animator != null:
+		for clip in ["Idle", "Walk", "Trot", "Run"]:
+			if animator.has_animation(clip):
+				animator.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	modifier = HeadModifier.new()
 	sk.add_child(modifier)
 	modifier.head_index = sk.find_bone("Head")
@@ -276,7 +280,7 @@ func build_bark() -> void:
 	bytes.resize(int(rate*0.24)*2)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
-	for i in range(bytes.size()/2):
+	for i in range(int(bytes.size()/2)):
 		var t := float(i)/rate
 		var envelope := minf(t*95.0,1.0)*exp(-t*15.0)
 		var sample := (sin(TAU*(150.0*t+120.0*t*t))*0.6 + rng.randf_range(-1,1)*0.4)*envelope
