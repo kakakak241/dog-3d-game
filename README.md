@@ -4,7 +4,7 @@ Native Godot 4.4+ (GL Compatibility), desktop Windows/macOS source prototype. In
 
 ## Start
 1. Install Godot 4.4 or newer standard editor (not .NET).
-2. Put the supplied original file at `assets/dachshund.glb` before opening the project. This source commit cannot include the binary attachment; a procedural fallback is included.
+2. The original dog model is included at `assets/dachshund.glb`. A procedural fallback is used if it cannot be loaded.
 3. Open project.godot in Godot and press F5. Keyboard works without Python.
 4. For tracking install Python 3.11 (native architecture); run from repository root:
    - Windows: `py -3.11 tracker/setup.py`
@@ -21,6 +21,9 @@ Native Godot 4.4+ (GL Compatibility), desktop Windows/macOS source prototype. In
 
 ## Technical notes
 The supplied GLB has 31 bones, Head/Jaw, Idle/Walk/Trot/Run/Sit/Bark clips, tongue material but no dedicated tongue bone or morph target. Head pose is applied by SkeletonModifier3D after animation; the extra tongue geometry is attached to Head. Original animation names and axes must be checked in the editor. Portrait is a second camera in the same world, not a prerecorded image. Webcam uses MediaPipe transformation matrix plus jawOpen; binary tongue state uses a calibrated mouth-region color/texture heuristic, NOT a validated tongue detector. Local UDP port 17665. Raw frames/audio remain local; no storage.
- 
+
 ## Status and platform caveats
-Source candidate, not yet run in Godot or tested with actual cameras on Windows/macOS. Godot editor + external Python worker required for tracking; no standalone EXE/.app currently supplied. MediaPipe wheels must be available for native Python platform; Intel Mac compatibility is not verified. No external assets besides optional user GLB; synthesized bark is placeholder. See TEST_PLAN.md. 
+Source candidate, not yet run in Godot or tested with actual cameras on Windows/macOS. Godot editor + external Python worker required for tracking; no standalone EXE/.app currently supplied. MediaPipe wheels must be available for native Python platform; Intel Mac compatibility is not verified. The dog model is included; synthesized bark is placeholder. See TEST_PLAN.md.
+
+## Model credit
+“Dachshund” by [vinish.dev](https://vinish.dev/free-3d-models/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original GLB is included without modification.
